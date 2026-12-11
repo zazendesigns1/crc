@@ -27,6 +27,7 @@ const NAV: (Item & { sub?: Item[] })[] = [
     { href: "/agents/billy", label: "Billy Smith" },
     { href: "/agents/scott", label: "Scott Morrissey" },
   ] },
+  { href: "/contact", label: "Contact" },
 ];
 const MENU: Item[] = [
   { href: "/", label: "Home" },
@@ -83,7 +84,7 @@ export default function Header() {
             ))}
           </nav>
           <div className="hdr-actions">
-            <button type="button" className="hpill hpill-soft" onClick={startConversation}>Get in touch</button>
+            <button type="button" className="hpill hpill-soft hdr3-touch" onClick={startConversation}>Get in touch</button>
             <button type="button" className="hpill hpill-main hdr3-menu" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(true)}>
               Menu <span className="hbars" aria-hidden="true"><span /><span /></span>
             </button>

@@ -1276,3 +1276,6 @@ footer.site .foot-links{row-gap:14px}
 .cov-form .form-err{color:#ffd9cf}
 .cov-form .form-err a,.form-err a{color:inherit}
 button[disabled]{opacity:.7;cursor:progress}
+
+/* Desktop: Contact lives in the nav bar, so the separate Get in touch button is hidden */
+@media (min-width:1181px){.hdr3-touch{display:none!important}}
