@@ -1267,3 +1267,6 @@ footer.site .foot-links{row-gap:14px}
 /* Nav bar corners match the header buttons (6px) */
 @media (min-width:1181px){.hdr-hero .hdr3-nav{border-radius:6px}}
 .hdr3-item > a{border-radius:4px}
+
+/* Investment cards: normal wrapping (pretty pulled short paragraphs too narrow) */
+.inv-card p{text-wrap:wrap}
