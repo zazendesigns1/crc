@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const l = await getListing((await params).id);
   if (!l) return {};
-  return { title: `${l.addr}, ${l.town}, NY ${l.zip}`, description: `${money(l.price)} · ${l.desc.slice(0, 140)}` };
+  return { ...(isLive() ? {} : { robots: { index: false, follow: false } }), title: `${l.addr}, ${l.town}, NY ${l.zip}`, description: `${money(l.price)} · ${l.desc.slice(0, 140)}` };
 }
 
 export default async function ListingPage({ params }: Props) {
