@@ -8,9 +8,14 @@ import Testimonials from "@/components/Testimonials";
 import ListingCard from "@/components/ListingCard";
 import { getListings, TOWNS, money, PLACEHOLDER_PHOTO } from "@/lib/listings";
 
-export default function Home() {
-  const all = getListings();
-  const ours = all.filter((l) => l.ours);
+export const revalidate = 3600;
+
+export default async function Home() {
+  const all = await getListings();
+  const mine = all.filter((l) => l.ours);
+  // Until CRG has its own listings in the feed, feature the newest ones instead.
+  const featuredOurs = mine.length > 0;
+  const ours = featuredOurs ? mine.slice(0, 4) : [...all].sort((a, b) => a.dom - b.dom).slice(0, 4);
   return (
     <>
       <section className="hero2">
@@ -35,7 +40,7 @@ export default function Home() {
       <section className="band">
         <div className="wrap">
           <div className="section-head">
-            <div><div className="eyebrow">Our listings</div><h2>Featured properties</h2><p>Homes and land listed by Charlotte Realty Group.</p></div>
+            <div><div className="eyebrow">{featuredOurs ? "Our listings" : "Just listed"}</div><h2>Featured properties</h2><p>{featuredOurs ? "Homes and land listed by Charlotte Realty Group." : "The newest homes and land on the market in our area."}</p></div>
             <Link className="btn ghost" href="/search">See all homes</Link>
           </div>
           <div className="grid grid-4">{ours.map((l) => <ListingCard key={l.id} l={l} />)}</div>

@@ -6,22 +6,26 @@ import PaymentCalc from "@/components/PaymentCalc";
 import SaveButton from "@/components/SaveButton";
 import LeadForm from "@/components/LeadForm";
 import AgentCard from "@/components/AgentCard";
-import { BROKERAGE, getListing, getListings, money, bathTxt, statusClass, courtesyOf } from "@/lib/listings";
+import { getListing, getListings, isLive, money, bathTxt, statusClass, courtesyOf, agentLine, IDX_DISCLAIMER, dataUpdated } from "@/lib/listings";
+
+export const revalidate = 3600;
 
 type Props = { params: Promise<{ id: string }> };
 
-export function generateStaticParams() {
-  return getListings().map((l) => ({ id: l.id }));
+export async function generateStaticParams() {
+  // Live MLS listings render on demand (and are cached hourly); sample listings prebuild.
+  if (isLive()) return [];
+  return (await getListings()).map((l) => ({ id: l.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const l = getListing((await params).id);
+  const l = await getListing((await params).id);
   if (!l) return {};
   return { title: `${l.addr}, ${l.town}, NY ${l.zip}`, description: `${money(l.price)} · ${l.desc.slice(0, 140)}` };
 }
 
 export default async function ListingPage({ params }: Props) {
-  const l = getListing((await params).id);
+  const l = await getListing((await params).id);
   if (!l) notFound();
   const land = l.type === "Land";
   const rows: [string, string | number | null][] = [
@@ -45,6 +49,7 @@ export default async function ListingPage({ params }: Props) {
               <div className="price num d-price">{money(l.price)}</div>
               <h1>{l.addr}</h1>
               <div className="addr">{l.town}, NY {l.zip}</div>
+              <p className="d-courtesy">Listing courtesy of <b>{courtesyOf(l)}</b>{agentLine(l) && <> · Listing agent: <b>{agentLine(l)}</b></>} · Source: Global MLS</p>
             </div>
             <div style={{ display: "flex", gap: 8 }}>
               <SaveButton />
@@ -62,15 +67,15 @@ export default async function ListingPage({ params }: Props) {
           </div>
           <h2 className="h3">About this property</h2>
           <div className="prose"><p>{l.desc}</p></div>
-          <h2 className="h3">Highlights</h2>
-          <ul className="featlist">{l.feat.map((f) => <li key={f}>{f}</li>)}</ul>
+          {l.feat.length > 0 && <h2 className="h3">Highlights</h2>}
+          {l.feat.length > 0 && <ul className="featlist">{l.feat.map((f) => <li key={f}>{f}</li>)}</ul>}
           <h2 className="h3">Property details</h2>
           <table className="specs"><tbody>
             {rows.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}
           </tbody></table>
           <div className="idx">
             <span className="idx-badge">IDX</span>
-            <div>Listing courtesy of <b>{courtesyOf(l)}</b>. Listing information provided by the {BROKERAGE.mlsName} Internet Data Exchange program. Information is deemed reliable but not guaranteed and should be independently verified. Data last updated {BROKERAGE.dataUpdated}. [Exact disclaimer wording will follow the MLS&apos;s IDX rules.]</div>
+            <div>Listing courtesy of <b>{courtesyOf(l)}</b>{agentLine(l) && <>, {agentLine(l)}</>}. MLS# {l.mls}. {IDX_DISCLAIMER} Data last updated {dataUpdated()}.</div>
           </div>
         </div>
         <aside className="side">

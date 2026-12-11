@@ -1,11 +1,9 @@
 /**
- * SAMPLE DATA — placeholder listings for the design preview.
- *
- * When Charlotte Realty Group's IDX feed is approved, replace `getListings()`
- * with a fetch to the RESO Web API (or an IDX provider such as SimplyRETS / Repliers)
- * and map the feed's fields onto the `Listing` type below. The rest of the site
- * only talks to these functions, so nothing else has to change.
+ * Listings data. When SPARK_ACCESS_TOKEN is set (Vercel env var), listings come live from
+ * the Global MLS IDX feed via lib/spark.ts. Otherwise the SAMPLE DATA below is used, so the
+ * design preview keeps working. The rest of the site only talks to getListings()/getListing().
  */
+import { sparkEnabled, fetchSparkListings, fetchSparkListing } from "./spark";
 
 export type ListingStatus = "New" | "Active" | "Pending" | "Price reduced";
 export type ListingType = "House" | "Farm" | "Land" | "Multi-family";
@@ -27,6 +25,10 @@ export interface Listing {
   year: number | null; // RESO: YearBuilt
   ours: boolean; // ListOfficeMlsId === CRG office id
   office?: string; // RESO: ListOfficeName
+  agentName?: string; // RESO: ListAgentFullName (IDX rule: must be shown)
+  agentPhone?: string; // RESO: ListAgent cell/preferred phone (IDX rule: must be shown)
+  lat?: number;
+  lng?: number;
   feat: string[];
   heat: string;
   water: string;
@@ -47,8 +49,7 @@ export const BROKERAGE = {
   phoneHref: "tel:+15182416887",
   email: "michele@charlotterealtygroup.com",
   office: "49 West Main Street, Cambridge, NY",
-  mlsName: "[Regional MLS]",
-  dataUpdated: "Nov 1, 2026 8:00 AM",
+  mlsName: "Global MLS",
 };
 
 export const TOWNS = ["Argyle", "Cambridge", "Easton", "Greenwich", "Hoosick Falls", "Salem", "Schuylerville", "Shushan"];
@@ -102,15 +103,38 @@ const LISTINGS: Listing[] = ([
     desc: "An up/down two-family, each unit with two bedrooms and separate utilities. Live in one and rent the other." },
 ] as Omit<Listing, "photos">[]).map((l) => ({ ...l, photos: [PLACEHOLDER_PHOTO, PLACEHOLDER_PHOTO, PLACEHOLDER_PHOTO, PLACEHOLDER_PHOTO] }));
 
-export function getListings(): Listing[] {
+export async function getListings(): Promise<Listing[]> {
+  if (sparkEnabled()) {
+    const live = await fetchSparkListings();
+    if (live) return live;
+  }
   return LISTINGS;
 }
 
-export function getListing(id: string): Listing | undefined {
+export async function getListing(id: string): Promise<Listing | undefined> {
+  if (sparkEnabled()) {
+    const live = await fetchSparkListing(id);
+    if (live) return live;
+  }
   return LISTINGS.find((l) => l.id === id);
 }
+
+/** True when the site is showing the live MLS feed rather than sample data. */
+export const isLive = () => sparkEnabled();
+
+/** Timestamp for the IDX "data last updated" line (pages revalidate hourly). */
+export const dataUpdated = () =>
+  new Date().toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+
+/** Global MLS IDX disclaimer. */
+export const IDX_DISCLAIMER =
+  "The data relating to real estate for sale on this website comes in part from the Internet Data Exchange program of Global MLS. " +
+  "IDX information is provided exclusively for consumers' personal, non-commercial use and may not be used for any purpose other than to identify prospective properties consumers may be interested in purchasing. " +
+  "Information is deemed reliable but is not guaranteed accurate by Global MLS.";
 
 export const money = (n: number) => "$" + n.toLocaleString("en-US");
 export const bathTxt = (b: number) => (b % 1 ? b.toFixed(1) : String(b));
 export const statusClass = (s: ListingStatus) => ({ New: "new", Pending: "pending", "Price reduced": "reduced", Active: "" })[s];
 export const courtesyOf = (l: Listing) => (l.ours ? BROKERAGE.name : l.office ?? "");
+/** IDX courtesy line: listing agent name + phone and listing office. */
+export const agentLine = (l: Listing) => [l.agentName, l.agentPhone].filter(Boolean).join(", ");

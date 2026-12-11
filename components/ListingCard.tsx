@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PropertyPhoto from "./PropertyPhoto";
-import { type Listing, money, bathTxt, statusClass, courtesyOf } from "@/lib/listings";
+import { type Listing, money, bathTxt, statusClass, courtesyOf, agentLine } from "@/lib/listings";
 
 export function Facts({ l }: { l: Listing }) {
   if (l.type === "Land")
@@ -35,7 +35,7 @@ export default function ListingCard({ l, highlighted, onHover }: { l: Listing; h
         <div className="addr">{l.addr}, {l.town}</div>
         <Facts l={l} />
         <div className="price num">{money(l.price)}</div>
-        <div className="courtesy">Listing courtesy of {courtesyOf(l)} · MLS# {l.mls}</div>
+        <div className="courtesy">Listing courtesy of {courtesyOf(l)}{agentLine(l) && <>, {agentLine(l)}</>} · Global MLS# {l.mls}</div>
       </div>
     </Link>
   );

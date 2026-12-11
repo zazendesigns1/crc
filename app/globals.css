@@ -1256,3 +1256,10 @@ footer.site .foot-links{row-gap:14px}
 @media (prefers-reduced-motion: reduce){.menu-extra{transition:none}}
 /* Mobile hero: shift photo so the horse is in frame */
 @media (max-width:860px){.hero2-bg img{object-position:90% 60%!important}}
+
+/* ---- IDX disclosures (Global MLS rules 11.15, 11.17, 11.19, 11.20) ---- */
+.card .courtesy{font-size:.8rem;line-height:1.4;color:#4c5646}
+.grid-4 .card .courtesy{font-size:.8rem}
+.d-courtesy{margin:10px 0 0;font-size:.95rem;color:var(--ink);line-height:1.5}
+.d-courtesy b{font-weight:700}
+.idx-note{font-size:.78rem;line-height:1.55;color:var(--muted);border-top:1px solid var(--line);padding:18px 0 40px;margin:24px 0 0;max-width:none}

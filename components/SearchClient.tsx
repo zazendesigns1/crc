@@ -28,6 +28,7 @@ export default function SearchClient({ listings }: { listings: Listing[] }) {
   const [mode, setMode] = useState<"grid" | "map">("grid");
   const [hot, setHot] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
+  const townList = useMemo(() => Array.from(new Set([...TOWNS, ...listings.map((l) => l.town).filter(Boolean)])).sort(), [listings]);
   const activeCount = [town, min !== "0", max, beds, baths, types.length, acres !== "0", kw, ours].filter(Boolean).length;
 
   const reset = () => {
@@ -73,7 +74,7 @@ export default function SearchClient({ listings }: { listings: Listing[] }) {
           <label htmlFor="fTown">Town</label>
           <select id="fTown" value={town} onChange={(e) => setTown(e.target.value)}>
             <option value="">All towns</option>
-            {TOWNS.map((t) => <option key={t}>{t}</option>)}
+            {townList.map((t) => <option key={t}>{t}</option>)}
           </select>
         </div>
         <div className="field">
