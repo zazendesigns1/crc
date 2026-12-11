@@ -1270,3 +1270,9 @@ footer.site .foot-links{row-gap:14px}
 
 /* Investment cards: normal wrapping (pretty pulled short paragraphs too narrow) */
 .inv-card p{text-wrap:wrap}
+
+/* Form send states */
+.form-err{margin:4px 0 0;font-size:.9rem;color:#9b2c1f;font-weight:600}
+.cov-form .form-err{color:#ffd9cf}
+.cov-form .form-err a,.form-err a{color:inherit}
+button[disabled]{opacity:.7;cursor:progress}

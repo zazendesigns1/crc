@@ -41,7 +41,7 @@ export const AGENTS: Agent[] = [
     highlights: ["30 years of real estate legal experience", "Founder of Charlotte Realty Group", "Distinguished residences, investment real estate, equestrian estates and land"],
     phone: "(518) 241-6887",
     phoneHref: "tel:+15182416887",
-    email: "michele@charlotterealtygroup.com",
+    email: "michele@charlotterealtygrp.com",
   },
   {
     slug: "billy",
@@ -61,7 +61,7 @@ export const AGENTS: Agent[] = [
     highlights: ["Trains at major horse farms across the region", "Equestrian estates, farms and rural acreage", "Established local reputation and relationships"],
     phone: "(518) 555-0143",
     phoneHref: "tel:+15185550143",
-    email: "billy@charlotterealtygroup.com",
+    email: "billy@charlotterealtygrp.com",
   },
   {
     slug: "scott",
@@ -81,7 +81,7 @@ export const AGENTS: Agent[] = [
     highlights: ["Licensed aircraft mechanic", "Systems, structures and property condition", "Part of a team spanning law, equestrian and investment real estate"],
     phone: "(518) 555-0144",
     phoneHref: "tel:+15185550144",
-    email: "scott@charlotterealtygroup.com",
+    email: "scott@charlotterealtygrp.com",
   },
 ];
 

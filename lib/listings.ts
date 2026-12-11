@@ -47,7 +47,7 @@ export const BROKERAGE = {
   title: "Broker/Owner",
   phone: "(518) 241-6887",
   phoneHref: "tel:+15182416887",
-  email: "michele@charlotterealtygroup.com",
+  email: "michele@charlotterealtygrp.com",
   office: "49 West Main Street, Cambridge, NY",
   mlsName: "Global MLS",
 };

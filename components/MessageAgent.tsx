@@ -1,17 +1,18 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useSendForm, Honeypot } from "@/lib/sendForm";
 import { BROKERAGE } from "@/lib/listings";
 
 type Props = { name: string; photo: string; title?: string; label?: string; defaultMessage?: string; className?: string };
 
 /** "Send a Message" button that opens a modal form addressed to one agent.
- *  TODO (live site): POST to an API route that emails the agent and CCs the broker. */
+ *  Emails the office via /api/contact (subject names the agent). */
 export default function MessageAgent({ name, photo, title, label = "Send a Message", defaultMessage, className = "btn" }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [sent, setSent] = useState(false);
   const first = name.split(/[ ,]/)[0];
-  const open = () => { setSent(false); ref.current?.showModal(); };
+  const f = useSendForm(`Message for ${name}`);
+  const open = () => { f.reset(); ref.current?.showModal(); };
   const close = () => ref.current?.close();
 
   useEffect(() => {
@@ -30,15 +31,16 @@ export default function MessageAgent({ name, photo, title, label = "Send a Messa
           <h2 id={`msg-${first}`}>Send a Message</h2>
           <button type="button" className="msg-x" onClick={close} aria-label="Close">×</button>
         </div>
-        {sent ? (
+        {f.sent ? (
           <div className="msg-body msg-sent">
             <Image src={photo} alt="" width={72} height={72} className="msg-photo" />
             <h3>Thanks! Your message is on its way to {first}.</h3>
-            <p>This preview doesn&apos;t send messages yet. On the live site, {first} will get it by email and reply soon.</p>
+            <p>{first} will get it by email and reply soon.</p>
             <button type="button" className="btn" onClick={close}>Close</button>
           </div>
         ) : (
-          <form className="msg-body" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+          <form className="msg-body" onSubmit={f.onSubmit}>
+            <Honeypot />
             <div className="msg-agent">
               <Image src={photo} alt="" width={84} height={84} className="msg-photo" />
               <div>
@@ -51,7 +53,8 @@ export default function MessageAgent({ name, photo, title, label = "Send a Messa
             <div className="field"><label htmlFor={`mp-${first}`}>Phone number</label><input id={`mp-${first}`} type="tel" autoComplete="tel" placeholder="(###) ###-####" /></div>
             <div className="field"><label htmlFor={`mm-${first}`}>Message</label><textarea id={`mm-${first}`} rows={3} defaultValue={defaultMessage ?? `${first}, I'd like to learn more about your real estate services.`} /></div>
             <p className="msg-consent">By sending your message, you agree that {BROKERAGE.name} may call or text you about your inquiry at the number you provided. Consent is not a condition of buying any property, goods or services. Message and data rates may apply.</p>
-            <button type="submit" className="btn msg-send">Send a Message</button>
+            {f.error && <p className="form-err" role="alert">Sorry, your message didn&apos;t go through. Please call us at <a href={BROKERAGE.phoneHref}>{BROKERAGE.phone}</a>.</p>}
+            <button type="submit" className="btn msg-send" disabled={f.sending}>{f.sending ? "Sending…" : "Send a Message"}</button>
           </form>
         )}
       </dialog>
