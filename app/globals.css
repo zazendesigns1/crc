@@ -1263,3 +1263,7 @@ footer.site .foot-links{row-gap:14px}
 .d-courtesy{margin:10px 0 0;font-size:.95rem;color:var(--ink);line-height:1.5}
 .d-courtesy b{font-weight:700}
 .idx-note{font-size:.78rem;line-height:1.55;color:var(--muted);border-top:1px solid var(--line);padding:18px 0 40px;margin:24px 0 0;max-width:none}
+
+/* Nav bar corners match the header buttons (6px) */
+@media (min-width:1181px){.hdr-hero .hdr3-nav{border-radius:6px}}
+.hdr3-item > a{border-radius:4px}
