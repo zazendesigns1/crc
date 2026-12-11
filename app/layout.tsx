@@ -6,6 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://charlotterealtygrp.com"),
+  verification: { google: "q0yGhAbBlPEUC6OZhdNgWpP_FC5o3aM5FKjDYEmNYvg" },
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: "Charlotte Realty Group", images: ["/estate-showcase.webp"] },
   title: { default: "Charlotte Realty Group | Capital District & Southern Adirondack Real Estate", template: "%s | Charlotte Realty Group" },
