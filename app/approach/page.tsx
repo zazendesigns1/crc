@@ -19,7 +19,7 @@ export default function Approach() {
 
       <section className="band">
         <div className="wrap split">
-          <div className="photo-frame"><Image src="/team.webp" alt="The Charlotte Realty Group team" fill sizes="(max-width: 820px) 100vw, 560px" style={{ objectFit: "cover", objectPosition: "50% 30%" }} /></div>
+          <div className="photo-frame"><Image src="/estate-showcase.webp" alt="A Charlotte Realty Group for-sale sign in front of a stone estate home at golden hour" fill sizes="(max-width: 820px) 100vw, 560px" style={{ objectFit: "cover", objectPosition: "60% 50%" }} /></div>
           <div className="v2team">
             <div className="eyebrow">A different perspective</div>
             <h2>Experience that extends beyond the transaction.</h2>
